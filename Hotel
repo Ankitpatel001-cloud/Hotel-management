@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Luxury Hotel Management</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f1f5f9;
+      color:#333;
+    }
+
+    header{
+      background:linear-gradient(to right,#0f172a,#1e3a8a);
+      color:white;
+      padding:20px;
+      text-align:center;
+      box-shadow:0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    header h1{
+      font-size:40px;
+      margin-bottom:10px;
+    }
+
+    nav{
+      background:#111827;
+      padding:15px;
+      text-align:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin:0 20px;
+      font-size:18px;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#38bdf8;
+    }
+
+    .hero{
+      height:90vh;
+      background:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1470&auto=format&fit=crop') center/cover;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      position:relative;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.5);
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:1;
+    }
+
+    .hero h2{
+      font-size:60px;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      font-size:22px;
+      margin-bottom:25px;
+    }
+
+    .hero button{
+      padding:15px 35px;
+      border:none;
+      background:#38bdf8;
+      color:white;
+      font-size:18px;
+      border-radius:30px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .hero button:hover{
+      background:#0284c7;
+      transform:scale(1.05);
+    }
+
+    .container{
+      width:90%;
+      margin:auto;
+      padding:60px 0;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    .title h2{
+      font-size:38px;
+      color:#0f172a;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      padding:30px;
+      border-radius:15px;
+      text-align:center;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      transition:0.4s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      color:#1e3a8a;
+    }
+
+    .booking-form{
+      background:white;
+      padding:40px;
+      border-radius:20px;
+      margin-top:60px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .booking-form h2{
+      text-align:center;
+      margin-bottom:30px;
+      color:#0f172a;
+    }
+
+    .form-group{
+      margin-bottom:20px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:bold;
+    }
+
+    input,select{
+      width:100%;
+      padding:14px;
+      border:1px solid #ccc;
+      border-radius:10px;
+      font-size:16px;
+    }
+
+    button.book-btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      background:#0f172a;
+      color:white;
+      font-size:18px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button.book-btn:hover{
+      background:#1e3a8a;
+    }
+
+    #bill{
+      margin-top:20px;
+      font-size:22px;
+      text-align:center;
+      color:green;
+      font-weight:bold;
+    }
+
+    footer{
+      background:#0f172a;
+      color:white;
+      text-align:center;
+      padding:20px;
+      margin-top:50px;
+    }
+
+    .dark-mode{
+      background:#0f172a;
+      color:white;
+    }
+
+    .dark-mode .card,
+    .dark-mode .booking-form{
+      background:#1e293b;
+      color:white;
+    }
+
+    .dark-toggle{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      background:#38bdf8;
+      color:white;
+      border:none;
+      padding:15px;
+      border-radius:50%;
+      cursor:pointer;
+      font-size:18px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Luxury Hotel</h1>
+    <p>Best Hotel Management Experience</p>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Rooms</a>
+    <a href="#">Booking</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Enjoy Your Dream Vacation</h2>
+      <p>Luxury Rooms • Best Services • Affordable Price</p>
+      <button onclick="showWelcome()">Explore More</button>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <div class="title">
+      <h2>Our Services</h2>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Luxury Rooms</h3>
+        <p>Comfortable and premium quality rooms.</p>
+      </div>
+
+      <div class="card">
+        <h3>Restaurant</h3>
+        <p>Delicious food with 24/7 room service.</p>
+      </div>
+
+      <div class="card">
+        <h3>Swimming Pool</h3>
+        <p>Enjoy our clean and modern swimming pool.</p>
+      </div>
+
+      <div class="card">
+        <h3>Spa & Gym</h3>
+        <p>Relax your body with spa and fitness center.</p>
+      </div>
+
+    </div>
+
+    <div class="booking-form">
+
+      <h2>Book Your Room</h2>
+
+      <form id="bookingForm">
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="email" required>
+        </div>
+
+        <div class="form-group">
+          <label>Check-In Date</label>
+          <input type="date" id="checkin" required>
+        </div>
+
+        <div class="form-group">
+          <label>Check-Out Date</label>
+          <input type="date" id="checkout" required>
+        </div>
+
+        <div class="form-group">
+          <label>Room Type</label>
+          <select id="room">
+            <option value="2000">Single Room - ₹2000</option>
+            <option value="4000">Double Room - ₹4000</option>
+            <option value="7000">Luxury Suite - ₹7000</option>
+          </select>
+        </div>
+
+        <button type="submit" class="book-btn">
+          Book Now
+        </button>
+
+      </form>
+
+      <div id="bill"></div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2026 Luxury Hotel Management System</p>
+  </footer>
+
+  <button class="dark-toggle" onclick="darkMode()">
+    🌙
+  </button>
+
+  <script>
+
+    function showWelcome(){
+      alert("Welcome To Luxury Hotel!");
+    }
+
+    function darkMode(){
+      document.body.classList.toggle("dark-mode");
+    }
+
+    document.getElementById("bookingForm")
+    .addEventListener("submit", function(event){
+
+      event.preventDefault();
+
+      let name = document.getElementById("name").value;
+      let roomPrice = parseInt(document.getElementById("room").value);
+
+      let checkin =
+      new Date(document.getElementById("checkin").value);
+
+      let checkout =
+      new Date(document.getElementById("checkout").value);
+
+      let days =
+      (checkout - checkin) / (1000 * 60 * 60 * 24);
+
+      if(days <= 0){
+        alert("Invalid Dates Selected");
+        return;
+      }
+
+      let totalBill = days * roomPrice;
+
+      document.getElementById("bill").innerHTML =
+      "Thank You " + name +
+      "!<br>Your Total Bill is ₹" + totalBill;
+
+      alert("Room Booked Successfully!");
+
+    });
+
+  </script>
+
+</body>
+</html>
